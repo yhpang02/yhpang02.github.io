@@ -1,163 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- TODO: Replace working title, paper description, author and URL when finalized -->
-  <meta name="description" content="RANGER: Guided Reinforcement Post-Training for Diverse and Safe Social Navigation. Research project webpage with method, demonstrations, and evaluation." />
-  <meta name="keywords" content="RANGER, social navigation, robot learning, reinforcement learning, flow matching, guided sampling, GRPO" />
-  <meta name="theme-color" content="#f7faff" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="RANGER | Research Project" />
-  <meta property="og:description" content="Guided reinforcement post-training for diverse and safe social navigation." />
-  <link rel="canonical" href="https://yh83305.github.io/ranger/" />
-  <title>RANGER | Research Project Page</title>
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxNjY0ZDkiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ1IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlI8L3RleHQ+PC9zdmc+" type="image/svg+xml" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RANGER: Learning Socially Aware Visual Navigation Skills via Guided Exploration and Refinement.">
+  <meta property="og:title" content="RANGER">
+  <meta property="og:description" content="Learning Socially Aware Visual Navigation Skills via Guided Exploration and Refinement.">
+  <meta property="og:image" content="fig/background.png">
+  <title>RANGER: Learning Socially Aware Visual Navigation Skills</title>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700;750;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--ink:#172a42;--muted:#6f8094;--accent:#1664d9;--accent2:#18aaa6;--line:#e4ebf3;--soft:#f5f8fc;--white:#fff;--radius:16px;--shadow:0 14px 48px rgba(35,67,108,.075)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1140px,calc(100% - 64px));margin:0 auto}.narrow{width:min(920px,100%);margin-left:auto;margin-right:auto}.section{padding:106px 0}.skip-link{position:absolute;top:-60px;left:10px;padding:10px;z-index:999;background:white}.skip-link:focus{top:8px}.site-header{background:rgba(255,255,255,.91);border-bottom:1px solid rgba(220,230,240,.75);height:77px;position:sticky;top:0;z-index:30;backdrop-filter:blur(18px)}.nav-row{height:100%;display:flex;align-items:center;gap:34px}.brand{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;white-space:nowrap;letter-spacing:-.065em}.brand-mark{font-family:'Space Grotesk',sans-serif;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#1a62c4;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.06em}.brand-dot,.heading-dot{color:#1a72db}.site-nav{display:flex;align-items:center;justify-content:center;gap:30px;margin:auto;font-size:13px;font-weight:700;color:#4c627b}.site-nav a{transition:color .2s}.site-nav a:hover,.site-nav a:focus{color:var(--accent)}.nav-cta{font-weight:750;font-size:12px;background:#eaf2ff;border-radius:100px;padding:11px 17px;color:#145cb8;white-space:nowrap}.nav-cta span{margin-left:7px}.menu-toggle{display:none}
-.hero{padding-top:104px;padding-bottom:0;position:relative;overflow:hidden;background:linear-gradient(180deg,#f8fbff 0%,#fff 85%)}.hero-glow{pointer-events:none;position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}.hero-glow-a{width:420px;height:300px;left:-220px;top:30px;background:#e9f3ff}.hero-glow-b{width:360px;height:310px;right:-220px;top:40px;background:#e2f5f4}.hero-content{text-align:center;position:relative}.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.2em;font-size:11px;font-weight:800;color:#336fba}.eyebrow-line{width:25px;height:2px;background:#2580e7}.eyebrow-divider{color:#a7bed9}h1,h2,h3,p{margin-top:0}.hero h1{margin:22px auto 0;max-width:950px;line-height:1.2}.hero-name{font-family:'Space Grotesk',sans-serif;display:block;letter-spacing:-.085em;font-weight:700;font-size:clamp(72px,9vw,112px);line-height:1.05;color:#132c4a}.hero-subtitle{display:block;font-weight:700;font-size:clamp(24px,3.2vw,37px);letter-spacing:-.035em;line-height:1.25;margin-top:16px}.authors{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 21px;margin-top:28px;color:#2162b5;font-size:15px;font-weight:700}.authors a:hover{text-decoration:underline}.authors sup,.affiliations sup{font-size:10px;margin-left:2px;color:#58728e}.affiliations{margin:9px 0 0;color:#50647d;font-size:13px;line-height:1.75}.affiliations span{font-size:11px;color:#8a9aab}.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:29px auto 0}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:30px;font-size:13px;font-weight:750}.button small{font-size:10px;font-weight:600;letter-spacing:0}.button-disabled{background:#e6edf6;color:#7b8b9f;cursor:not-allowed}.button-outline{background:white;border:1px solid #d5e2f1;color:#245b9c;transition:background .2s,transform .2s}.button-outline:hover{background:#eaf2ff;transform:translateY(-2px)}.hero-footnote{color:#94a3b5;font-size:11px;margin:15px 0 0}.hero-media-wrap{position:relative;margin-top:60px}.hero-media{border-radius:18px 18px 0 0;overflow:hidden;border:1px solid #dce8f5;box-shadow:0 20px 90px rgba(33,94,166,.12);background:#e9f2fc}.hero-media>img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}.hero-media-caption{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#fff;color:#566b84;font-size:12px;font-weight:700;border-top:1px solid var(--line)}.caption-dot{width:7px;height:7px;border-radius:50%;background:#29baa5}.caption-note{margin-left:auto;color:#97a5b5;font-weight:500;font-size:11px}
-.section-kicker{font-size:11px;font-weight:800;letter-spacing:.19em;color:#3c7ecb;margin-bottom:12px}.section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(31px,4.4vw,44px);line-height:1.18;letter-spacing:-.055em;margin:0 0 23px}.abstract-copy{font-size:18px;line-height:1.9;color:#344860;margin-bottom:16px}.abstract-copy strong{color:#155bb9}.editor-note{font-size:12px;color:#8493a5;line-height:1.7}.contribution-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:45px;border-top:1px solid #e4edf7;padding-top:27px}.contribution-strip>div{display:flex;flex-direction:column;position:relative;padding-left:48px}.contrib-icon{position:absolute;left:0;top:1px;background:#ecf4ff;border-radius:12px;color:#2d71c8;padding:9px;font:700 12px 'Space Grotesk',sans-serif}.contribution-strip strong{font-size:14px}.contribution-strip small{font-size:12px;color:#8190a3;margin-top:2px}
-.section-method{background:#f7f9fc;border-top:1px solid #ecf0f5;border-bottom:1px solid #ecf0f5}.section-heading-row{display:flex;justify-content:space-between;align-items:end;gap:15px}.section-heading-row h2{margin-bottom:8px}.section-lead{color:#75869c;font-size:15px;max-width:740px;line-height:1.75;margin:0 0 28px}.figure-tag{font-size:10px;font-weight:800;color:#6081a5;letter-spacing:.15em;margin-bottom:30px}.method-figure{padding:14px;border-radius:18px;border:1px solid #e1e8f0;background:#fff;box-shadow:var(--shadow)}.method-figure img{width:100%;border-radius:12px}.figure-caption{font-size:12px;color:#7f8ea2;margin-top:15px}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.method-card{padding:26px 27px;background:white;border:1px solid #e5ebf2;border-radius:15px;display:flex;flex-direction:column;min-height:250px}.method-no{font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.13em;color:#286bc3;display:flex;justify-content:space-between}.method-no span{font-size:17px}.method-card h3{font-size:18px;line-height:1.35;letter-spacing:-.035em;margin:22px 0 8px}.method-card p{font-size:13px;color:#728399;line-height:1.8;flex:1}.method-key{align-self:flex-start;background:#f0f6fe;color:#2c6bb8;border-radius:100px;font-size:11px;font-weight:750;padding:6px 10px}
-.section-demos{background:white}.scenario-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.scenario-card{border-radius:16px;border:1px solid #e4ecf4;overflow:hidden;background:white;box-shadow:0 4px 20px rgba(24,60,99,.03)}.scenario-image{background:#edf5fc;overflow:hidden}.scenario-image img{aspect-ratio:1.92/1;object-fit:cover;width:100%;transition:transform .25s}.scenario-card:hover .scenario-image img{transform:scale(1.025)}.scenario-body{padding:20px 24px 22px}.scenario-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#4988c9;font-weight:800;letter-spacing:.13em}.scenario-meta span{color:#93a2b2;font-weight:600;letter-spacing:0}.scenario-body h3{font-size:21px;margin:12px 0 3px;letter-spacing:-.03em}.scenario-body p{font-size:13px;color:#7e8fa2;margin:0}.video-placeholder{display:block;margin-top:17px;padding-top:12px;border-top:1px solid #ecf0f4;color:#849bb4;font-size:11px;font-weight:750}
-.section-results{background:#f8fafc;border-top:1px solid #edf1f5;border-bottom:1px solid #edf1f5}.results-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;margin-top:10px}.results-copy{padding-top:10px}.results-copy h3{font-size:22px;letter-spacing:-.035em;margin-bottom:13px}.results-copy p{font-size:14px;color:#72849a;line-height:1.85}.result-tags{display:flex;flex-wrap:wrap;gap:8px;margin:27px 0}.result-tags span{padding:7px 11px;border-radius:100px;background:#e9f2ff;color:#3c72b2;font-size:11px;font-weight:700}.results-table-wrap{background:white;padding:18px;border:1px solid #e3eaf2;border-radius:16px;box-shadow:var(--shadow)}.results-table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}.results-table caption{caption-side:bottom;color:#8493a5;font-size:10px;text-align:left;padding-top:12px}.results-table thead{background:#edf4fe;color:#376aab}.results-table th,.results-table td{padding:17px 11px;border-bottom:1px solid #e9edf3}.results-table th:first-child{text-align:left}.results-table tbody th{font-weight:700}.highlight-row{background:#edf8f6}.highlight-row th{color:#13867d}.table-hint{margin:17px 4px 0;color:#94a1b1;font-size:11px}.table-hint code,.editor-note code{background:#eef2f7;border-radius:4px;padding:2px 4px}
-.section-real{background:#fff}.real-grid{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:65px}.real-text p{color:#75869b;font-size:15px;line-height:1.85}.real-image{border-radius:15px;border:1px solid #e2e9f3;background:#ebf2f9;overflow:hidden;position:relative;box-shadow:var(--shadow)}.real-image img{width:100%;aspect-ratio:16/9;object-fit:cover}.real-image>span{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,.93);padding:8px 11px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.12em;color:#4f6b8d}
-.section-citation{background:#f6f9fd;border-top:1px solid #e8eef5}.copy-button{border:1px solid #c9daec;background:white;color:#2a67b7;border-radius:100px;white-space:nowrap;padding:10px 16px;font-size:12px;font-weight:800;cursor:pointer;margin-bottom:29px}.copy-button:hover{background:#eaf3ff}.copy-button span{margin-left:7px}.bibtex{border-radius:14px;background:#182b43;color:#d6e4f5;padding:28px 31px;white-space:pre-wrap;overflow:auto;font:13px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:var(--shadow)}.site-footer{background:#fff;border-top:1px solid #e8edf4;padding:38px 0}.footer-row{display:flex;justify-content:space-between;gap:20px}.site-footer p{color:#8a99ac;font-size:12px;margin:10px 0 0}.footer-right{color:#8a99ac;font-size:12px;text-align:right;line-height:1.9}.footer-right a{color:#2269bf}.footer-right a:hover{text-decoration:underline}.toast{position:fixed;bottom:25px;right:25px;background:#1b3554;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 15px 40px #20395033;z-index:40;opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s}.toast.visible{opacity:1;transform:translateY(0)}
-@media(max-width:900px){.wrap{width:min(100% - 40px,1140px)}.site-nav{gap:15px}.nav-cta{display:none}.section{padding:75px 0}.hero{padding-top:82px;padding-bottom:0}.hero-media-wrap{margin-top:45px}.results-layout,.real-grid{gap:30px}.method-card{padding:20px;min-height:280px}.contribution-strip{gap:9px}}
-@media(max-width:680px){.site-header{height:65px}.wrap{width:calc(100% - 32px)}.nav-row{justify-content:space-between}.menu-toggle{display:flex;flex-direction:column;gap:4px;padding:8px;background:none;border:0;cursor:pointer}.menu-toggle span{display:block;width:22px;height:2px;background:#2b4e76}.site-nav{display:none;position:absolute;left:0;right:0;top:65px;padding:15px 20px 22px;background:white;border-bottom:1px solid var(--line);box-shadow:0 15px 24px #243f6014;flex-direction:column;align-items:flex-start;gap:18px}.site-nav.is-open{display:flex}.hero{padding-top:58px}.eyebrow{font-size:9px;letter-spacing:.13em;gap:8px}.eyebrow-line{width:15px}.hero-name{font-size:72px}.hero-subtitle{font-size:25px}.desktop-break{display:none}.authors{gap:4px 12px;font-size:13px}.affiliations{font-size:12px}.hero-actions{gap:8px}.button{min-height:40px;padding:0 13px;font-size:11px}.button small{display:none}.hero-media-wrap{margin-top:37px}.hero-media{border-radius:12px 12px 0 0}.hero-media-caption{padding:9px 10px;font-size:10px}.caption-note{display:none}.section{padding:62px 0}.section h2{font-size:34px}.abstract-copy{font-size:15px;line-height:1.85}.contribution-strip{grid-template-columns:1fr;gap:22px}.method-grid,.scenario-grid,.results-layout,.real-grid{grid-template-columns:1fr}.method-card{min-height:0}.method-figure{padding:5px}.section-heading-row{align-items:flex-start}.figure-tag{display:none}.scenario-meta{font-size:9px}.results-layout,.real-grid{gap:20px}.results-copy{padding-top:0}.results-table-wrap{padding:9px}.results-table th,.results-table td{padding:11px 7px;font-size:11px}.copy-button{font-size:10px;padding:8px 10px}.bibtex{font-size:10px;padding:18px 16px}.footer-row{flex-direction:column;gap:25px}.footer-right{text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-
-</style>
+    :root { --blue:#3273dc; --text:#222; --muted:#666; --light:#f5f5f5; --line:#e5e5e5; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--text); background:#fff; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.6; }
+    img, video { display:block; max-width:100%; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { width:min(1000px,calc(100% - 40px)); margin:0 auto; }
+    .hero { padding:54px 0 32px; text-align:center; }
+    .project-name { margin:0 0 12px; color:#111; font-family:"Helvetica Neue","Segoe UI",Arial,sans-serif; font-size:clamp(44px,7vw,76px); line-height:1; font-weight:700; letter-spacing:-3px; }
+    .title { max-width:950px; margin:0 auto 22px; font-family:"Helvetica Neue","Segoe UI",Arial,sans-serif; font-size:clamp(25px,3.4vw,39px); line-height:1.18; font-weight:500; letter-spacing:-.025em; }
+    .authors { margin:10px auto 2px; color:var(--blue); font-size:17px; }
+    .affiliations { margin:4px auto 20px; color:#555; font-size:14px; }
+    .anonymity { color:#999; font-size:12px; }
+    .links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:24px 0 30px; }
+    .button { display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:999px; color:#fff; background:#363636; font-size:14px; font-weight:600; }
+    .button:hover { color:#fff; background:#111; text-decoration:none; }
+    .button.disabled { opacity:.55; cursor:default; }
+    .teaser { max-width:900px; margin:0 auto; }
+    .teaser img { width:100%; height:auto; }
+    .caption { margin:10px auto 0; color:var(--muted); font-size:13px; line-height:1.45; text-align:left; }
+    section { padding:50px 0; }
+    section.alt { background:var(--light); }
+    h2 { margin:0 0 24px; color:#202124; font-family:"Helvetica Neue","Segoe UI",Arial,sans-serif; font-size:34px; line-height:1.2; font-weight:600; letter-spacing:-.025em; text-align:center; }
+    h3 { margin:38px 0 12px; color:#202124; font-family:"Helvetica Neue","Segoe UI",Arial,sans-serif; font-size:25px; line-height:1.25; font-weight:600; letter-spacing:-.025em; }
+    p { margin:0 0 16px; }
+    .abstract { max-width:900px; margin:0 auto; text-align:justify; }
+    .figure { width:100%; margin:30px auto 0; }
+    .figure img { width:100%; height:auto; object-fit:contain; }
+    .wide { width:min(1240px,calc(100% - 40px)); margin-inline:auto; }
+    .feature-list { max-width:900px; margin:24px auto 0; padding-left:22px; }
+    .feature-list li { margin-bottom:10px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:900px; margin:28px auto; }
+    .metric { padding:18px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; text-align:center; }
+    .metric strong { display:block; color:var(--blue); font-size:25px; line-height:1.2; }
+    .metric span { display:block; margin-top:6px; color:var(--muted); font-size:12px; }
+    .table-wrap { width:100%; margin:28px auto 0; overflow-x:auto; background:#fff; }
+    .results-table { width:100%; min-width:1500px; border-collapse:collapse; border-top:2px solid #222; border-bottom:2px solid #222; font-size:12px; line-height:1.35; text-align:center; }
+    .results-table th,.results-table td { padding:8px 7px; border:0; white-space:nowrap; }
+    .results-table thead { border-bottom:1.5px solid #222; }
+    .results-table thead th { background:#fff; font-weight:600; }
+    .results-table tbody th { text-align:left; font-weight:500; }
+    .results-table .group th { padding-top:14px; padding-bottom:5px; color:#666; background:#fff; font-weight:700; text-align:left; }
+    .results-table .ranger { background:#eef5ff; }
+    .results-table .ranger th { font-weight:700; }
+    .results-table .ranger td { font-weight:400; }
+    .results-table .ranger td strong { font-weight:700; }
+    .results-table u { text-underline-offset:2px; text-decoration-thickness:1px; }
+    .table-caption { max-width:1000px; margin:10px auto 0; color:var(--muted); font-size:13px; text-align:left; }
+    .video { overflow:hidden; max-width:1000px; margin:28px auto 0; border-radius:6px; background:#000; }
+    .video video { width:100%; height:auto; }
+    .video-switcher { max-width:1000px; margin:24px auto 0; }
+    .video-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px; }
+    .video-tabs button { padding:8px 14px; border:1px solid #bbb; border-radius:5px; color:#444; background:#fff; cursor:pointer; }
+    .video-tabs button:hover,.video-tabs button.active { border-color:var(--blue); color:#fff; background:var(--blue); }
+    .video-title { margin:10px 0 0; color:var(--muted); font-size:13px; text-align:center; }
+    .citation { position:relative; max-width:850px; margin:0 auto; }
+    pre { margin:0; padding:22px; overflow:auto; border-radius:5px; color:#eee; background:#282c34; font:13px/1.65 Consolas,Monaco,monospace; white-space:pre-wrap; text-align:left; }
+    .copy { position:absolute; top:10px; right:10px; padding:6px 10px; border:1px solid #777; border-radius:4px; color:#eee; background:#3a3f49; cursor:pointer; }
+    footer { padding:28px 20px; border-top:1px solid var(--line); color:#888; font-size:12px; text-align:center; }
+    @media (max-width:700px) {
+      .container,.wide { width:calc(100% - 24px); }
+      .hero { padding-top:35px; }
+      .project-name { letter-spacing:-2px; }
+      section { padding:38px 0; }
+      h2 { font-size:27px; }
+      .metrics { grid-template-columns:1fr 1fr; }
+      .abstract { text-align:left; }
+      pre { font-size:11px; padding:18px 12px; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="#home" aria-label="RANGER home"><span class="brand-mark" aria-hidden="true">R</span><span>RANGER<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#demonstrations">Demonstrations</a><a href="#results">Results</a><a href="#citation">Citation</a>
-      </nav>
-      <a class="nav-cta" href="#demonstrations">Explore demos <span aria-hidden="true">↗</span></a>
+  <header class="hero">
+    <div class="container">
+      <h1 class="project-name">RANGER</h1>
+      <p class="title">Learning Socially Aware Visual Navigation Skills via Guided Exploration and Refinement</p>
+      <p class="authors">Anonymous Authors</p>
+      <p class="affiliations">Anonymous Institution</p>
+      <p class="anonymity">CVPR 2027 submission · author information withheld for review</p>
+      <div class="links">
+        <span class="button disabled">📄 Paper</span>
+        <span class="button disabled">📚 arXiv</span>
+        <span class="button disabled">💻 Code</span>
+        <a class="button" href="#bibtex">📝 BibTeX</a>
+      </div>
+      <figure class="teaser">
+        <img src="fig/background.png?v=20261117" width="1216" height="907" alt="RANGER learns diverse social navigation skills in a unified visual policy">
+        <figcaption class="caption">RANGER learns multiple social navigation skills within a unified visual policy. Closed-loop rollouts capture collision avoidance, yielding, merging into pedestrian flows, and passing by groups.</figcaption>
+      </figure>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero section" id="home" aria-labelledby="hero-title">
-      <div class="hero-glow hero-glow-a"></div><div class="hero-glow hero-glow-b"></div>
-      <div class="wrap hero-content">
-        <div class="eyebrow"><span class="eyebrow-line"></span> ROBOT LEARNING <span class="eyebrow-divider">/</span> SOCIAL NAVIGATION</div>
-        <h1 id="hero-title"><span class="hero-name">RANGER</span><span class="hero-subtitle">Guided Reinforcement Post-Training<br class="desktop-break" /> for Diverse and Safe Social Navigation</span></h1>
-        <!-- TODO: Replace author placeholders below with the actual authors and personal-site links. -->
-        <div class="authors"><span><a href="#authors-note">First Author</a><sup>1</sup></span><span><a href="#authors-note">Second Author</a><sup>1</sup></span><span><a href="#authors-note">Third Author</a><sup>1,2</sup></span></div>
-        <p class="affiliations"><sup>1</sup> Your Institution &nbsp;&nbsp; <sup>2</sup> Collaborating Institution<br /><span id="authors-note">Author names and affiliations are placeholders — update before publishing.</span></p>
-        <div class="hero-actions">
-          <!-- TODO: Replace disabled button with <a class="button button-dark" href="static/pdfs/paper.pdf">Paper ↗</a> after adding your PDF. -->
-          <span class="button button-disabled" aria-disabled="true" title="Add paper.pdf to enable"> <span aria-hidden="true">▤</span> Paper <small>Coming soon</small></span>
-          <!-- TODO: Replace disabled button with a repository URL when public. -->
-          <span class="button button-disabled" aria-disabled="true" title="Add the code repository URL to enable"> <span aria-hidden="true">⌘</span> Code <small>Coming soon</small></span>
-          <a class="button button-outline" href="#method"><span aria-hidden="true">◈</span> Method Overview <span aria-hidden="true">↗</span></a>
+  <main>
+    <section>
+      <div class="container">
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p>Visual navigation in human environments requires robots to acquire diverse social interaction skills beyond geometric collision avoidance. Although generative navigation policies can represent multimodal trajectory distributions, learning such behaviors remains challenging due to the scarcity of human–robot interaction demonstrations. Reinforcement post-training can further refine these policies, but often struggles to explore desirable behaviors beyond the pretrained distribution.</p>
+          <p>We propose <strong>RANGER</strong>, a unified framework for learning diverse social navigation skills through interaction-rich pretraining and guided reinforcement post-training. We first collect interaction-rich demonstrations using multiple navigation experts and articulated pedestrians to fine-tune a pedestrian-aware visual navigation policy. Building on this policy, Ranger-GRPO uses differentiable skill-specific energies to guide stochastic flow sampling toward promising interaction behaviors during online post-training. Trajectory rewards then provide group-relative advantages to reinforce and distill these behaviors into the policy.</p>
+          <p>Experiments on dynamic navigation benchmarks show that RANGER improves navigation effectiveness and interaction safety over baselines, while a single policy exhibits multiple social navigation skills and transfers directly to real-robot navigation in human environments.</p>
         </div>
-        <p class="hero-footnote">Research project page · Draft content and illustrative figures</p>
       </div>
-      <div class="wrap hero-media-wrap"><div class="hero-media">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTIwMCA2MDAiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHgyPSIxIiB5MT0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmZjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U1ZjFmYSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYW5lbCIgeDE9IjAiIHgyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii45NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y5ZmNmZiIgc3RvcC1vcGFjaXR5PSIuODYiLz48L2xpbmVhckdyYWRpZW50PjxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMzciIGhlaWdodD0iMzciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0zNyAwSDBWMzciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FjYzllMiIgc3Ryb2tlLW9wYWNpdHk9Ii4zMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjxtYXJrZXIgaWQ9ImFycm93IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI0IiByZWZZPSIzIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDAgTDYgMyBMMCA2WiIgZmlsbD0iIzE4NmJkMyIvPjwvbWFya2VyPjxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEyIiBzdGREZXZpYXRpb249IjEyIiBmbG9vZC1jb2xvcj0iIzFlNTU5YiIgZmxvb2Qtb3BhY2l0eT0iLjEzIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZ3JpZCkiLz48Y2lyY2xlIGN4PSI5ODUiIGN5PSI2MCIgcj0iMjQwIiBmaWxsPSIjYzRlZWVkIiBvcGFjaXR5PSIuMjMiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSI2MTAiIHI9IjI2MCIgZmlsbD0iIzlhYzhlZiIgb3BhY2l0eT0iLjE4Ii8+CjxyZWN0IHg9IjUyIiB5PSI1NyIgd2lkdGg9IjEwOTYiIGhlaWdodD0iNDg3IiByeD0iMjUiIGZpbGw9InVybCgjcGFuZWwpIiBzdHJva2U9IiNkNmU3ZjciIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PHBhdGggZD0iTTU2IDEyNyBIMTE0NCIgc3Ryb2tlPSIjZGRlYWY2Ii8+PGNpcmNsZSBjeD0iODEiIGN5PSI5MyIgcj0iNiIgZmlsbD0iI2E0YzZlMyIvPjxjaXJjbGUgY3g9IjEwMSIgY3k9IjkzIiByPSI2IiBmaWxsPSIjYjhkMmU4Ii8+PGNpcmNsZSBjeD0iMTIxIiBjeT0iOTMiIHI9IjYiIGZpbGw9IiNkMGUxZWYiLz48dGV4dCB4PSIxNjAiIHk9Ijk5IiBmb250LXNpemU9IjE2IiBmaWxsPSIjNDc3N2FhIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIiPklOVEVSQUNUSU9OLUFXQVJFIE5BVklHQVRJT048L3RleHQ+PHJlY3QgeD0iOTQwIiB5PSI3NSIgd2lkdGg9IjE2NiIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSIjZTVmN2YxIi8+PGNpcmNsZSBjeD0iOTYyIiBjeT0iOTIiIHI9IjUiIGZpbGw9IiMxOWE5OWIiLz48dGV4dCB4PSI5NzYiIHk9Ijk3IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzI2ODc3OSIgZm9udC13ZWlnaHQ9IjcwMCI+UExBTk5JTkcgQUNUSVZFPC90ZXh0Pgo8cGF0aCBkPSJNMTQwIDQ1MCBIMTA2MCIgc3Ryb2tlPSIjZDBlMWVmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjcgOSIvPjxwYXRoIGQ9Ik0xNDAgMzEwIEgxMDYwIiBzdHJva2U9IiNkMGUxZWYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNyA5Ii8+PHJlY3QgeD0iNTQ1IiB5PSIxNjQiIHdpZHRoPSIxMTAiIGhlaWdodD0iMzA1IiByeD0iMjAiIGZpbGw9IiNkZmVhZmEiIG9wYWNpdHk9Ii41MiIvPjxyZWN0IHg9IjU0NSIgeT0iMTY0IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjMwNSIgcng9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiZGQ2ZWIiIHN0cm9rZS1kYXNoYXJyYXk9IjggNyIvPgo8cGF0aCBkPSJNMTczIDQxNSBDMjgwIDQxMCAzMjAgMzY1IDQwNSAzNTYgUzUyOCAzNjkgNTc5IDMxNSBTNjg0IDE5NiA3NzAgMjQ5IFM5MjUgMzE4IDEwMjUgMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNGQ2ZjciIHN0cm9rZS13aWR0aD0iMjkiIG9wYWNpdHk9Ii42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTczIDQxNSBDMjgwIDQxMCAzMjAgMzY1IDQwNSAzNTYgUzUyOCAzNjkgNTc5IDMxNSBTNjg0IDE5NiA3NzAgMjQ5IFM5MjUgMzE4IDEwMjUgMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxODZiZDMiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNCAxMiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz48cGF0aCBkPSJNMzA4IDE4NyBDMzQ3IDIzMiAzNTYgMjcwIDM2NiAzMTkiIHN0cm9rZT0iIzI1YWVhMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI5IDgiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNODM1IDQwNyBDODI4IDM3NCA4MjAgMzQ4IDgwMyAzMTUiIHN0cm9rZT0iIzI1YWVhMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI5IDgiIGZpbGw9Im5vbmUiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc1IDQxNSkgc2NhbGUoMS4yMikiPjxlbGxpcHNlIGN4PSIwIiBjeT0iMjIiIHJ4PSIyNSIgcnk9IjEwIiBmaWxsPSIjMTc2OGIzIiBvcGFjaXR5PSIuMTIiLz48Y2lyY2xlIHI9IjIyIiBmaWxsPSIjZDVlOWZmIiBzdHJva2U9IiMyMDY1YmQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSByPSIxNCIgZmlsbD0iIzE1NjVjMCIvPjxwYXRoIGQ9Ik0tMiAtNyBMOSAwIC0yIDdaIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iLTE0IiByPSI0IiBmaWxsPSIjMThiNmFhIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzY3IDI4NSkgc2NhbGUoMS4yKSI+PGVsbGlwc2UgY3g9IjMiIGN5PSIxNyIgcng9IjIxIiByeT0iOSIgZmlsbD0iIzE5M2U2OSIgb3BhY2l0eT0iLjA3Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjE2IiBmaWxsPSIjMTdhNjk5IiBvcGFjaXR5PSIuMTQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iOS41IiBmaWxsPSIjMTdhNjk5Ii8+PGNpcmNsZSBjeD0iLTMiIGN5PSItMyIgcj0iMi41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjY1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAzODApIHNjYWxlKDEuMTUpIj48ZWxsaXBzZSBjeD0iMyIgY3k9IjE3IiByeD0iMjEiIHJ5PSI5IiBmaWxsPSIjMTkzZTY5IiBvcGFjaXR5PSIuMDciLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTYiIGZpbGw9IiMyM2E3YWMiIG9wYWNpdHk9Ii4xNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5LjUiIGZpbGw9IiMyM2E3YWMiLz48Y2lyY2xlIGN4PSItMyIgY3k9Ii0zIiByPSIyLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNjUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODExIDI5Mykgc2NhbGUoMS4yKSI+PGVsbGlwc2UgY3g9IjMiIGN5PSIxNyIgcng9IjIxIiByeT0iOSIgZmlsbD0iIzE5M2U2OSIgb3BhY2l0eT0iLjA3Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjE2IiBmaWxsPSIjZWU5YTZkIiBvcGFjaXR5PSIuMTQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iOS41IiBmaWxsPSIjZWU5YTZkIi8+PGNpcmNsZSBjeD0iLTMiIGN5PSItMyIgcj0iMi41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjY1Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkxMCAxOTUpIHNjYWxlKDEuMDUpIj48ZWxsaXBzZSBjeD0iMyIgY3k9IjE3IiByeD0iMjEiIHJ5PSI5IiBmaWxsPSIjMTkzZTY5IiBvcGFjaXR5PSIuMDciLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTYiIGZpbGw9IiMyNzc3YzAiIG9wYWNpdHk9Ii4xNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5LjUiIGZpbGw9IiMyNzc3YzAiLz48Y2lyY2xlIGN4PSItMyIgY3k9Ii0zIiByPSIyLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNjUiLz48L2c+PGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxyZWN0IHg9IjE0MCIgeT0iNDY5IiB3aWR0aD0iMTg2IiBoZWlnaHQ9IjM1IiByeD0iMTEiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjZmRmZjAiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI0ODYiIHI9IjUiIGZpbGw9IiMxNzZiZDMiLz48dGV4dCB4PSIxNzciIHk9IjQ5MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzM1NjY4ZCIgZm9udC13ZWlnaHQ9IjcwMCI+Um9ib3QgLyBwb2xpY3kgcGF0aDwvdGV4dD48cmVjdCB4PSIzNTciIHk9IjQ2OSIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIzNSIgcng9IjExIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2ZkZmYwIi8+PGNpcmNsZSBjeD0iMzc3IiBjeT0iNDg2IiByPSI1IiBmaWxsPSIjMThhOTlkIi8+PHRleHQgeD0iMzk0IiB5PSI0OTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMzNTY2OGQiIGZvbnQtd2VpZ2h0PSI3MDAiPlBlZGVzdHJpYW4gYWdlbnRzPC90ZXh0PjxyZWN0IHg9IjgxOCIgeT0iNDQ2IiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjU4IiByeD0iMTMiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNkNWU0ZjIiLz48dGV4dCB4PSI4MzciIHk9IjQ2NyIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI0NTk4YyI+R1VJREVEIEJFSEFWSU9SPC90ZXh0Pjx0ZXh0IHg9IjgzNyIgeT0iNDg3IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNmM4Y2FiIj5TYWZldHkgKyBwcm9ncmVzcyArIGludGVyYWN0aW9uPC90ZXh0PjwvZz48L3N2Zz4=" alt="Illustrative social navigation scene: a robot plans a curved safe path past pedestrians" width="1200" height="600" />
-        <div class="hero-media-caption"><span class="caption-dot"></span> <span>Interaction-aware robot navigation</span><span class="caption-note">Illustrative visualization — replace with your project teaser</span></div>
-      </div></div>
     </section>
 
-    <section class="section section-abstract" id="abstract" aria-labelledby="abstract-heading"><div class="wrap narrow">
-      <div class="section-kicker">01 / INTRODUCTION</div><h2 id="abstract-heading">Abstract<span class="heading-dot">.</span></h2>
-      <p class="abstract-copy">Safe navigation among pedestrians requires robots to respond to diverse interactions while maintaining efficient progress toward their goals. <strong>RANGER</strong> investigates a unified framework for learning multiple social navigation behaviors from interaction-rich demonstrations and guided reinforcement post-training. A multi-expert demonstration pipeline supplies varied interactions, while differentiable social objectives guide stochastic policy rollouts toward promising behaviors. Group-relative updates then reinforce these outcomes in the learned policy. The resulting framework is designed to support adaptable, interaction-aware robot motion across challenging social navigation situations.</p>
-      <p class="editor-note">Draft abstract, based on the current project direction. Replace with the final paper abstract before release.</p>
-      <div class="contribution-strip" aria-label="Project themes"><div><span class="contrib-icon">01</span><strong>Interaction-rich data</strong><small>Multi-expert demonstrations</small></div><div><span class="contrib-icon">02</span><strong>Guided post-training</strong><small>Stochastic trajectory exploration</small></div><div><span class="contrib-icon">03</span><strong>Unified policy</strong><small>Diverse social behaviors</small></div></div>
-    </div></section>
-
-    <section class="section section-method" id="method" aria-labelledby="method-heading"><div class="wrap">
-      <div class="section-kicker">02 / OUR APPROACH</div><div class="section-heading-row"><div><h2 id="method-heading">Method Overview<span class="heading-dot">.</span></h2><p class="section-lead">A demonstration-to-policy pipeline for learning social navigation skills.</p></div><span class="figure-tag">RANGER FRAMEWORK</span></div>
-      <div class="method-figure"><img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAwIDQ1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeDI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNmZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmOGZjZmQiLz48L2xpbmVhckdyYWRpZW50PjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjkiIHJlZlg9IjciIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCAwIEw4IDQuNSBMMCA5WiIgZmlsbD0iIzdlYTlkMiIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI0NTAiIHJ4PSIxNiIgZmlsbD0idXJsKCNiKSIvPjx0ZXh0IHg9IjcwMCIgeT0iNDAiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDc3YmFkIiBsZXR0ZXItc3BhY2luZz0iMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+R1VJREVEIFJFSU5GT1JDRU1FTlQgUE9TVC1UUkFJTklORzwvdGV4dD4KPHJlY3QgeD0iNTIiIHk9Ijc4IiB3aWR0aD0iMzcwIiBoZWlnaHQ9IjI5NCIgcng9IjIwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZGJlOGY0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI1MiIgeT0iNzgiIHdpZHRoPSIzNzAiIGhlaWdodD0iNyIgcng9IjMuNSIgZmlsbD0iIzIxNmRjMyIvPjx0ZXh0IHg9Ijc3IiB5PSIxMjEiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMTZkYzMiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBsZXR0ZXItc3BhY2luZz0iMS4zIj5TVEFHRSAwMTwvdGV4dD48dGV4dCB4PSI3NyIgeT0iMTUxIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIwM2U1YiI+TXVsdGktZXhwZXJ0IGRlbW9uc3RyYXRpb25zPC90ZXh0Pjx0ZXh0IHg9Ijc3IiB5PSIxNzciIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmaWxsPSIjNzY5MWE5Ij5JbnRlcmFjdGlvbi1yaWNoIHRyYWplY3RvcmllczwvdGV4dD48cGF0aCBkPSJNNDM0IDIyNSBINDk5IiBzdHJva2U9IiM3ZWE5ZDIiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPjxyZWN0IHg9IjUxNCIgeT0iNzgiIHdpZHRoPSIzNzAiIGhlaWdodD0iMjk0IiByeD0iMjAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNkYmU4ZjQiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjUxNCIgeT0iNzgiIHdpZHRoPSIzNzAiIGhlaWdodD0iNyIgcng9IjMuNSIgZmlsbD0iIzE0YTU5YiIvPjx0ZXh0IHg9IjUzOSIgeT0iMTIxIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTRhNTliIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgbGV0dGVyLXNwYWNpbmc9IjEuMyI+U1RBR0UgMDI8L3RleHQ+PHRleHQgeD0iNTM5IiB5PSIxNTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjAzZTViIj5HdWlkZWQgU0RFIHJvbGxvdXRzPC90ZXh0Pjx0ZXh0IHg9IjUzOSIgeT0iMTc3IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzc2OTFhOSI+U29jaWFsIHJld2FyZCBncmFkaWVudHM8L3RleHQ+PHBhdGggZD0iTTg5NiAyMjUgSDk2MSIgc3Ryb2tlPSIjN2VhOWQyIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48cmVjdCB4PSI5NzYiIHk9Ijc4IiB3aWR0aD0iMzcwIiBoZWlnaHQ9IjI5NCIgcng9IjIwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjZGJlOGY0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI5NzYiIHk9Ijc4IiB3aWR0aD0iMzcwIiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiM0NDVmYzEiLz48dGV4dCB4PSIxMDAxIiB5PSIxMjEiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM0NDVmYzEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBsZXR0ZXItc3BhY2luZz0iMS4zIj5TVEFHRSAwMzwvdGV4dD48dGV4dCB4PSIxMDAxIiB5PSIxNTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjAzZTViIj5SQU5HRVItR1JQTyB1cGRhdGVzPC90ZXh0Pjx0ZXh0IHg9IjEwMDEiIHk9IjE3NyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiM3NjkxYTkiPkxlYXJuZWQgdW5pZmllZCBwb2xpY3k8L3RleHQ+PGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48cGF0aCBkPSJNOTUgMjk5IEMxNDAgMjM1IDE2NCAyNjIgMjA1IDIyMSBTMjc3IDIyMiAzNDcgMjQzIiBzdHJva2U9IiMyMDgyZDciIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik05NSAzMTMgQzE1NSAzMTggMTY5IDI1MSAyMjYgMjcwIFMyODcgMzAyIDM1MSAyNDIiIHN0cm9rZT0iIzIyYjZhYSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz48cGF0aCBkPSJNOTQgMjc5IEMxNTYgMjI5IDE2NCAzMDAgMjM2IDMwOSBTMjk5IDI1MCAzNTEgMjY1IiBzdHJva2U9IiNlNGExNmUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA3Ii8+PC9nPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMjk5IiByPSI5IiBmaWxsPSIjMjE3YWQwIi8+PGNpcmNsZSBjeD0iMzUxIiBjeT0iMjQyIiByPSI5IiBmaWxsPSIjMTJhNTljIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU0NyAyMTApIj48cmVjdCB3aWR0aD0iMzAyIiBoZWlnaHQ9IjExOCIgcng9IjE0IiBmaWxsPSIjZTlmNmY1Ii8+PHBhdGggZD0iTTE4IDg0IEM1MyAyNyA4MCAxMDcgMTIxIDUyIFMyMDYgMTA2IDI4MCAyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjZkMWVkIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggODQgQzUzIDI3IDgwIDEwNyAxMjEgNTIgUzIwNiAxMDYgMjgwIDI4IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZjdkZGQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE4IDEwNSBDNjAgNTAgOTYgMTEwIDE0MCA3MiBTMjA0IDk4IDI4MCA1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWJhOTllIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjYyIiByPSIxOCIgZmlsbD0iI2UzYjQ5NCIgb3BhY2l0eT0iLjUyIi8+PGNpcmNsZSBjeD0iMTkwIiBjeT0iNjIiIHI9IjciIGZpbGw9IiNkZjk2NjYiLz48cGF0aCBkPSJNMjA2IDYyIEwyMjggNDcgTTIxMCA2NyBMMjM1IDc1IiBzdHJva2U9IiMxNmE4OWMiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48dGV4dCB4PSI2ODkiIHk9IjM0NyIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiM1ZTlmOWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdyYWRpZW50LXN0ZWVyZWQgZXhwbG9yYXRpb248L3RleHQ+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMDkgMjE0KSI+PHJlY3Qgd2lkdGg9IjMwMiIgaGVpZ2h0PSIxMTQiIHJ4PSIxNCIgZmlsbD0iI2VjZjFmZSIvPjxwYXRoIGQ9Ik0xOCA3OEgyNzUiIHN0cm9rZT0iI2M1ZDJlZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE4IDc4SDI3NSIgc3Ryb2tlPSIjNjg3NWJkIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjczIiBjeT0iNDkiIHI9IjI0IiBmaWxsPSIjZDRkZGZhIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSI0OSIgcj0iMTAiIGZpbGw9IiM1MTY2Y2IiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSI0OSIgcj0iMjQiIGZpbGw9IiNkNGRkZmEiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSI0OSIgcj0iMTAiIGZpbGw9IiM1MTY2Y2IiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSI0OSIgcj0iMjQiIGZpbGw9IiNkNGRkZmEiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSI0OSIgcj0iMTAiIGZpbGw9IiM1MTY2Y2IiLz48cGF0aCBkPSJNOTggNTBIMTI0IE0xNzUgNTBIMTk4IiBzdHJva2U9IiM1MTY2Y2IiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjx0ZXh0IHg9IjExNjEiIHk9IjM0NyIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiM2ODdhYmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdyb3VwLXJlbGF0aXZlIG9wdGltaXphdGlvbjwvdGV4dD4KPHRleHQgeD0iNzAwIiB5PSI0MTUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjN2I5NmFlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JbGx1c3RyYXRpdmUgd29ya2Zsb3cg4oCUIHJlcGxhY2Ugd2l0aCB0aGUgZmluYWwgcGFwZXIgYXJjaGl0ZWN0dXJlIGZpZ3VyZTwvdGV4dD48L3N2Zz4=" alt="Three stage illustrative pipeline: demonstrations, guided stochastic rollouts, and group-relative policy optimization" width="1400" height="450" /></div>
-      <p class="figure-caption"><strong>Figure 1.</strong> Conceptual pipeline. Replace this illustration with the final method diagram from your paper.</p>
-      <div class="method-grid">
-        <article class="method-card"><div class="method-no">STEP 01 <span>↗</span></div><h3>Build diverse demonstrations</h3><p>Collect interaction-rich navigation trajectories from complementary experts in varied pedestrian configurations.</p><span class="method-key">Demonstration collection</span></article>
-        <article class="method-card"><div class="method-no">STEP 02 <span>↗</span></div><h3>Guide stochastic sampling</h3><p>Use differentiable social objectives during stochastic sampling to explore safer and more effective candidate behavior.</p><span class="method-key">Guided SDE rollouts</span></article>
-        <article class="method-card"><div class="method-no">STEP 03 <span>↗</span></div><h3>Reinforce and distill</h3><p>Apply group-relative policy updates to transfer desirable guided behaviors into a single deployable navigation policy.</p><span class="method-key">RANGER-GRPO</span></article>
+    <section>
+      <div class="wide">
+        <h2>Overview</h2>
+        <figure class="figure">
+          <img src="fig/method.png?v=20261117" width="2763" height="870" loading="lazy" alt="RANGER architecture and Ranger-GRPO training framework">
+          <figcaption class="caption"><strong>RANGER overview.</strong> The visual policy is first trained with interaction-rich demonstrations. Ranger-GRPO then applies skill-energy-guided SDE sampling and group-relative optimization to refine the unguided policy.</figcaption>
+        </figure>
       </div>
-    </div></section>
-
-    <section class="section section-demos" id="demonstrations" aria-labelledby="demos-heading"><div class="wrap">
-      <div class="section-kicker">03 / QUALITATIVE EVALUATION</div><h2 id="demos-heading">Social Navigation Scenarios<span class="heading-dot">.</span></h2><p class="section-lead">Four interaction settings for presenting side-by-side policy demonstrations. The current diagrams are illustrative placeholders, not experimental footage.</p>
-      <div class="scenario-grid">
-        <article class="scenario-card"><div class="scenario-image"><img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgMzI0IiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjMyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VkZjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2ZjJmYiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9InAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTI0IDBIMFYyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVkNWU2IiBzdHJva2Utb3BhY2l0eT0iLjQiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MjAiIGhlaWdodD0iMzI0IiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjYyMCIgaGVpZ2h0PSIzMjQiIGZpbGw9InVybCgjcCkiLz48cGF0aCBkPSJNNDAgNDhINTgwTTQwIDI3Nkg1ODAiIHN0cm9rZT0iI2JkZDJlOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI5IDEwIi8+PHBhdGggZD0iTTgwIDI2OCBDMTc1IDI1OSAyMzAgMTk4IDMxMCAxOTEgUzQ3MCAxNTUgNTQwIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmQ5ZjQiIHN0cm9rZS13aWR0aD0iMjQiIG9wYWNpdHk9Ii43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNODAgMjY4IEMxNzUgMjU5IDIzMCAxOTggMzEwIDE5MSBTNDcwIDE1NSA1NDAgNzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIxNzRkMyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSIxMSA5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAyNTcpIHNjYWxlKDEuMDgpIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjIyIiByeD0iMjUiIHJ5PSIxMCIgZmlsbD0iIzE3NjhiMyIgb3BhY2l0eT0iLjEyIi8+PGNpcmNsZSByPSIyMiIgZmlsbD0iI2Q1ZTlmZiIgc3Ryb2tlPSIjMjA2NWJkIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgcj0iMTQiIGZpbGw9IiMxNTY1YzAiLz48cGF0aCBkPSJNLTIgLTcgTDkgMCAtMiA3WiIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9Ii0xNCIgcj0iNCIgZmlsbD0iIzE4YjZhYSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyMCAxMTApIHNjYWxlKDEuMTIpIj48ZWxsaXBzZSBjeD0iMyIgY3k9IjE3IiByeD0iMjEiIHJ5PSI5IiBmaWxsPSIjMTkzZTY5IiBvcGFjaXR5PSIuMDciLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTYiIGZpbGw9IiMxOGE4OTkiIG9wYWNpdHk9Ii4xNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5LjUiIGZpbGw9IiMxOGE4OTkiLz48Y2lyY2xlIGN4PSItMyIgY3k9Ii0zIiByPSIyLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNjUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkwIDIyNikgc2NhbGUoMS4xMikiPjxlbGxpcHNlIGN4PSIzIiBjeT0iMTciIHJ4PSIyMSIgcnk9IjkiIGZpbGw9IiMxOTNlNjkiIG9wYWNpdHk9Ii4wNyIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIxNiIgZmlsbD0iI2U1YTQ3NyIgb3BhY2l0eT0iLjE0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkuNSIgZmlsbD0iI2U1YTQ3NyIvPjxjaXJjbGUgY3g9Ii0zIiBjeT0iLTMiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii42NSIvPjwvZz48cGF0aCBkPSJNMzIwIDg1TDMyMCAyNTAiIHN0cm9rZT0iIzE4YWE5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI3IDgiIG9wYWNpdHk9Ii44NSIvPjxyZWN0IHg9IjIyIiB5PSIyMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIzMiIgcng9IjE2IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM2IiByPSI1IiBmaWxsPSIjMWY3MmQwIi8+PHRleHQgeD0iNTYiIHk9IjQxIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQyNmI5OCIgZm9udC13ZWlnaHQ9IjcwMCI+U0NFTkFSSU8gUFJFVklFVzwvdGV4dD48L3N2Zz4=" alt="Illustrative crossing pedestrian scene" /></div><div class="scenario-body"><div class="scenario-meta">SCENARIO 01 <span>Dynamic interaction</span></div><h3>Crossing</h3><p>Navigate through intersecting pedestrian trajectories.</p><span class="video-placeholder">▶ Add crossing.mp4</span></div></article>
-        <article class="scenario-card"><div class="scenario-image"><img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgMzI0IiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjMyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VkZjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2ZjJmYiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9InAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTI0IDBIMFYyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVkNWU2IiBzdHJva2Utb3BhY2l0eT0iLjQiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MjAiIGhlaWdodD0iMzI0IiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjYyMCIgaGVpZ2h0PSIzMjQiIGZpbGw9InVybCgjcCkiLz48cGF0aCBkPSJNNDAgNDhINTgwTTQwIDI3Nkg1ODAiIHN0cm9rZT0iI2JkZDJlOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI5IDEwIi8+PHBhdGggZD0iTTgwIDI1NCBDMTg1IDI1NiAyNDIgMTY1IDMxNSAxMzkgUzQ1MiAxMzIgNTQzIDgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmQ5ZjQiIHN0cm9rZS13aWR0aD0iMjQiIG9wYWNpdHk9Ii43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNODAgMjU0IEMxODUgMjU2IDI0MiAxNjUgMzE1IDEzOSBTNDUyIDEzMiA1NDMgODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIxNzRkMyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSIxMSA5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAyNTcpIHNjYWxlKDEuMDgpIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjIyIiByeD0iMjUiIHJ5PSIxMCIgZmlsbD0iIzE3NjhiMyIgb3BhY2l0eT0iLjEyIi8+PGNpcmNsZSByPSIyMiIgZmlsbD0iI2Q1ZTlmZiIgc3Ryb2tlPSIjMjA2NWJkIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgcj0iMTQiIGZpbGw9IiMxNTY1YzAiLz48cGF0aCBkPSJNLTIgLTcgTDkgMCAtMiA3WiIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9Ii0xNCIgcj0iNCIgZmlsbD0iIzE4YjZhYSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyMCAxNjkpIHNjYWxlKDEuMTIpIj48ZWxsaXBzZSBjeD0iMyIgY3k9IjE3IiByeD0iMjEiIHJ5PSI5IiBmaWxsPSIjMTkzZTY5IiBvcGFjaXR5PSIuMDciLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTYiIGZpbGw9IiNlNWE0NzciIG9wYWNpdHk9Ii4xNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5LjUiIGZpbGw9IiNlNWE0NzciLz48Y2lyY2xlIGN4PSItMyIgY3k9Ii0zIiByPSIyLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNjUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDIzNSkgc2NhbGUoMS4xMikiPjxlbGxpcHNlIGN4PSIzIiBjeT0iMTciIHJ4PSIyMSIgcnk9IjkiIGZpbGw9IiMxOTNlNjkiIG9wYWNpdHk9Ii4wNyIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIxNiIgZmlsbD0iIzE4YTg5OSIgb3BhY2l0eT0iLjE0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkuNSIgZmlsbD0iIzE4YTg5OSIvPjxjaXJjbGUgY3g9Ii0zIiBjeT0iLTMiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii42NSIvPjwvZz48cGF0aCBkPSJNNDI1IDU4TDQyNSAyNjUiIHN0cm9rZT0iIzE4YWE5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI3IDgiIG9wYWNpdHk9Ii44NSIvPjxyZWN0IHg9IjIyIiB5PSIyMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIzMiIgcng9IjE2IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM2IiByPSI1IiBmaWxsPSIjMWY3MmQwIi8+PHRleHQgeD0iNTYiIHk9IjQxIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQyNmI5OCIgZm9udC13ZWlnaHQ9IjcwMCI+U0NFTkFSSU8gUFJFVklFVzwvdGV4dD48L3N2Zz4=" alt="Illustrative head-on encounter scene" /></div><div class="scenario-body"><div class="scenario-meta">SCENARIO 02 <span>Dynamic interaction</span></div><h3>Head-on</h3><p>Resolve oncoming encounters with suitable lateral motion.</p><span class="video-placeholder">▶ Add headon.mp4</span></div></article>
-        <article class="scenario-card"><div class="scenario-image"><img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgMzI0IiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjMyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VkZjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2ZjJmYiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9InAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTI0IDBIMFYyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVkNWU2IiBzdHJva2Utb3BhY2l0eT0iLjQiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MjAiIGhlaWdodD0iMzI0IiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjYyMCIgaGVpZ2h0PSIzMjQiIGZpbGw9InVybCgjcCkiLz48cGF0aCBkPSJNNDAgNDhINTgwTTQwIDI3Nkg1ODAiIHN0cm9rZT0iI2JkZDJlOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI5IDEwIi8+PHBhdGggZD0iTTgwIDI0NCBDMTg1IDI1MSAyMTYgMjY2IDI3MCAyNDkgUzM0NiAyMTAgMzgwIDEyOCBTNDgxIDkxIDUzOCA4OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmZkOWY0IiBzdHJva2Utd2lkdGg9IjI0IiBvcGFjaXR5PSIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTgwIDI0NCBDMTg1IDI1MSAyMTYgMjY2IDI3MCAyNDkgUzM0NiAyMTAgMzgwIDEyOCBTNDgxIDkxIDUzOCA4OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjE3NGQzIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1kYXNoYXJyYXk9IjExIDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDI1Nykgc2NhbGUoMS4wOCkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iMjIiIHJ4PSIyNSIgcnk9IjEwIiBmaWxsPSIjMTc2OGIzIiBvcGFjaXR5PSIuMTIiLz48Y2lyY2xlIHI9IjIyIiBmaWxsPSIjZDVlOWZmIiBzdHJva2U9IiMyMDY1YmQiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSByPSIxNCIgZmlsbD0iIzE1NjVjMCIvPjxwYXRoIGQ9Ik0tMiAtNyBMOSAwIC0yIDdaIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iLTE0IiByPSI0IiBmaWxsPSIjMThiNmFhIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDE1Nykgc2NhbGUoMS4xMikiPjxlbGxpcHNlIGN4PSIzIiBjeT0iMTciIHJ4PSIyMSIgcnk9IjkiIGZpbGw9IiMxOTNlNjkiIG9wYWNpdHk9Ii4wNyIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIxNiIgZmlsbD0iIzE4YTg5OSIgb3BhY2l0eT0iLjE0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkuNSIgZmlsbD0iIzE4YTg5OSIvPjxjaXJjbGUgY3g9Ii0zIiBjeT0iLTMiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii42NSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDUgMTc3KSBzY2FsZSgxLjEyKSI+PGVsbGlwc2UgY3g9IjMiIGN5PSIxNyIgcng9IjIxIiByeT0iOSIgZmlsbD0iIzE5M2U2OSIgb3BhY2l0eT0iLjA3Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjE2IiBmaWxsPSIjZTVhNDc3IiBvcGFjaXR5PSIuMTQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iOS41IiBmaWxsPSIjZTVhNDc3Ii8+PGNpcmNsZSBjeD0iLTMiIGN5PSItMyIgcj0iMi41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjY1Ii8+PC9nPjxwYXRoIGQ9Ik0yOTUgNzBMMjk1IDI1MCIgc3Ryb2tlPSIjMThhYTllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjcgOCIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iMjIiIHk9IjIwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjMyIiByeD0iMTYiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMzYiIHI9IjUiIGZpbGw9IiMxZjcyZDAiLz48dGV4dCB4PSI1NiIgeT0iNDEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNDI2Yjk4IiBmb250LXdlaWdodD0iNzAwIj5TQ0VOQVJJTyBQUkVWSUVXPC90ZXh0Pjwvc3ZnPg==" alt="Illustrative yielding scene" /></div><div class="scenario-body"><div class="scenario-meta">SCENARIO 03 <span>Cooperative behavior</span></div><h3>Yielding</h3><p>Coordinate passing decisions in constrained spaces.</p><span class="video-placeholder">▶ Add yielding.mp4</span></div></article>
-        <article class="scenario-card"><div class="scenario-image"><img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgMzI0IiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjMyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VkZjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2ZjJmYiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9InAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTI0IDBIMFYyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVkNWU2IiBzdHJva2Utb3BhY2l0eT0iLjQiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MjAiIGhlaWdodD0iMzI0IiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjYyMCIgaGVpZ2h0PSIzMjQiIGZpbGw9InVybCgjcCkiLz48cGF0aCBkPSJNNDAgNDhINTgwTTQwIDI3Nkg1ODAiIHN0cm9rZT0iI2JkZDJlOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI5IDEwIi8+PHBhdGggZD0iTTgwIDI1OSBDMTg4IDI0OCAyMjMgMjA0IDMwNSAxNzggUzQ0MiAxNDUgNTQ1IDkxIiBmaWxsPSJub25lIiBzdHJva2U9IiNiZmQ5ZjQiIHN0cm9rZS13aWR0aD0iMjQiIG9wYWNpdHk9Ii43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNODAgMjU5IEMxODggMjQ4IDIyMyAyMDQgMzA1IDE3OCBTNDQyIDE0NSA1NDUgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIxNzRkMyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSIxMSA5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAyNTcpIHNjYWxlKDEuMDgpIj48ZWxsaXBzZSBjeD0iMCIgY3k9IjIyIiByeD0iMjUiIHJ5PSIxMCIgZmlsbD0iIzE3NjhiMyIgb3BhY2l0eT0iLjEyIi8+PGNpcmNsZSByPSIyMiIgZmlsbD0iI2Q1ZTlmZiIgc3Ryb2tlPSIjMjA2NWJkIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgcj0iMTQiIGZpbGw9IiMxNTY1YzAiLz48cGF0aCBkPSJNLTIgLTcgTDkgMCAtMiA3WiIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9Ii0xNCIgcj0iNCIgZmlsbD0iIzE4YjZhYSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxMCAxNDcpIHNjYWxlKDEuMTIpIj48ZWxsaXBzZSBjeD0iMyIgY3k9IjE3IiByeD0iMjEiIHJ5PSI5IiBmaWxsPSIjMTkzZTY5IiBvcGFjaXR5PSIuMDciLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTYiIGZpbGw9IiMxOGE4OTkiIG9wYWNpdHk9Ii4xNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5LjUiIGZpbGw9IiMxOGE4OTkiLz48Y2lyY2xlIGN4PSItMyIgY3k9Ii0zIiByPSIyLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNjUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIwIDE1NCkgc2NhbGUoMS4xMikiPjxlbGxpcHNlIGN4PSIzIiBjeT0iMTciIHJ4PSIyMSIgcnk9IjkiIGZpbGw9IiMxOTNlNjkiIG9wYWNpdHk9Ii4wNyIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIxNiIgZmlsbD0iIzE4YTg5OSIgb3BhY2l0eT0iLjE0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkuNSIgZmlsbD0iIzE4YTg5OSIvPjxjaXJjbGUgY3g9Ii0zIiBjeT0iLTMiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii42NSIvPjwvZz48cGF0aCBkPSJNMzA5IDEwMEwzMDkgMjE4IiBzdHJva2U9IiMxOGFhOWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iNyA4IiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSIyMiIgeT0iMjAiIHdpZHRoPSIxNjAiIGhlaWdodD0iMzIiIHJ4PSIxNiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNDIiIGN5PSIzNiIgcj0iNSIgZmlsbD0iIzFmNzJkMCIvPjx0ZXh0IHg9IjU2IiB5PSI0MSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM0MjZiOTgiIGZvbnQtd2VpZ2h0PSI3MDAiPlNDRU5BUklPIFBSRVZJRVc8L3RleHQ+PC9zdmc+" alt="Illustrative following scene" /></div><div class="scenario-body"><div class="scenario-meta">SCENARIO 04 <span>Cooperative behavior</span></div><h3>Following</h3><p>Adapt movement while maintaining smooth forward progress.</p><span class="video-placeholder">▶ Add following.mp4</span></div></article>
+      <div class="container">
+        <ul class="feature-list">
+          <li><strong>Model Architecture:</strong> a pedestrian-aware flow decoder generates action trajectories from noise, conditioned on RGB-D features, learned pedestrian tokens, and a navigation goal.</li>
+          <li><strong>Guided Exploration:</strong> during post-training, gradients of differentiable skill energies steer stochastic flow sampling toward promising social navigation behaviors.</li>
+          <li><strong>GRPO:</strong> skill-specific rewards score candidate trajectories, and group-relative advantages train the unguided policy to favor higher-reward behaviors.</li>
+        </ul>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section section-results" id="results" aria-labelledby="results-heading"><div class="wrap">
-      <div class="section-kicker">04 / QUANTITATIVE EVALUATION</div><h2 id="results-heading">Experimental Results<span class="heading-dot">.</span></h2><p class="section-lead">A publication-style results section ready for your final numbers and plots.</p>
-      <div class="results-layout"><div class="results-copy"><h3>Safety and navigation performance</h3><p>Report collision rates alongside progress and behavior diversity. Use the same evaluation split, sampling protocol, and random seeds when comparing methods.</p><div class="result-tags"><span>Pedestrian collision ↓</span><span>Static collision ↓</span><span>Progress ↑</span><span>Behavior diversity ↑</span></div><p class="editor-note">Numbers intentionally omitted until the final evaluation table is provided.</p></div>
-      <div class="results-table-wrap"><table class="results-table"><caption>Table 1. Placeholder for evaluation results (replace dashes with verified measurements).</caption><thead><tr><th scope="col">Method</th><th scope="col">P-Col ↓</th><th scope="col">S-Col ↓</th><th scope="col">Progress ↑</th></tr></thead><tbody><tr><th scope="row">SFT</th><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Flow-GRPO</th><td>—</td><td>—</td><td>—</td></tr><tr class="highlight-row"><th scope="row">RANGER</th><td>—</td><td>—</td><td>—</td></tr></tbody></table><div class="table-hint">Add your figures to <code>static/images/</code> and insert them beneath the table.</div></div></div>
-    </div></section>
+    <section class="alt">
+      <div class="wide">
+        <h2>Interaction-Rich Data Generation</h2>
+        <figure class="figure">
+          <img src="fig/figure2.png?v=20261117" width="2279" height="604" loading="lazy" alt="Interaction-rich data generation pipeline and policy training">
+          <figcaption class="caption"><strong>Figure 2.</strong> Interaction-rich data generation pipeline and policy training. Multiple navigation experts interact with articulated pedestrians in IsaacSim to collect synchronized multimodal navigation data and ground-truth pedestrian trajectories across diverse environments. The resulting dataset is used to train the flow-based navigation policy and support subsequent social-skill learning.</figcaption>
+        </figure>
+        <div class="video-switcher">
+          <h3>Navigation Data Generation</h3>
+          <div class="video">
+            <video controls playsinline preload="none" src="fig/video0.mp4" aria-label="Navigation Data Generation"></video>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="section section-real" id="real-world" aria-labelledby="real-heading"><div class="wrap">
-      <div class="section-kicker">05 / DEPLOYMENT</div><div class="real-grid"><div class="real-text"><h2 id="real-heading">Real-World Navigation<span class="heading-dot">.</span></h2><p>Showcase real robot trajectories and perception-to-control execution in populated environments. A final video can be embedded here without changing the page layout.</p><p class="editor-note">Insert your actual robot video at <code>static/videos/real_robot.mp4</code> and follow the README instructions.</p></div><div class="real-image"><img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDUwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMmVlZjkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjNmRkZWMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0idXJsKCNiZykiLz48cGF0aCBkPSJNMCAyOTBMMjI1IDIwNSA2MDAgMjA1IDgwMCAyNzVWNDUwSDBaIiBmaWxsPSIjZDhlNmViIi8+PHBhdGggZD0iTTAgNDUwTDMxNSAyMDVNODAwIDQ1MEw0OTAgMjA1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTQwMCA0NTBMNDA4IDIwNSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIxNCAxNCIvPjxwYXRoIGQ9Ik0xMTAgMjI1VjEyMGg5MHYxMDBNNjAwIDIyNVY5NWgxMjB2MTQ4TTQ4MCAyMDdWMTQ2aDgwdjU5IiBzdHJva2U9IiNhYmM2ZDciIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0iI2NiZGNlOSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMCAzMjQpIj48ZWxsaXBzZSBjeT0iNTAiIHJ4PSI5MiIgcnk9IjI0IiBmaWxsPSIjNzI4ZmEzIiBvcGFjaXR5PSIuMiIvPjxyZWN0IHg9Ii02MyIgeT0iLTEzIiB3aWR0aD0iMTI2IiBoZWlnaHQ9IjgxIiByeD0iMjUiIGZpbGw9IiMyMjVhOWIiLz48cmVjdCB4PSItNDMiIHk9Ii02MyIgd2lkdGg9Ijg2IiBoZWlnaHQ9IjcwIiByeD0iMTYiIGZpbGw9IiNmN2ZiZmYiIHN0cm9rZT0iIzIzNjNhNyIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iLTIyIiB5PSItNDUiIHdpZHRoPSI0NCIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiM4MmI4ZWQiLz48Y2lyY2xlIGN4PSItMzgiIGN5PSI2NSIgcj0iMTgiIGZpbGw9IiMxYzQ0NmYiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjY1IiByPSIxOCIgZmlsbD0iIzFjNDQ2ZiIvPjwvZz48cGF0aCBkPSJNNDAwIDI2MEM0NDAgMjMyIDQ5MCAyMjcgNTM2IDIwOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjY5ZGUzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEwIDkiLz48Y2lyY2xlIGN4PSI1NzYiIGN5PSIyMDEiIHI9IjE4IiBmaWxsPSIjZjNiNzg0Ii8+PGNpcmNsZSBjeD0iNjEwIiBjeT0iMTgyIiByPSIxOCIgZmlsbD0iIzMyYTViMSIvPjxyZWN0IHg9IjIyIiB5PSIyMCIgd2lkdGg9IjIyMyIgaGVpZ2h0PSIzOSIgcng9IjE3IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48dGV4dCB4PSI0MyIgeT0iNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNGI3NTljIj5ST0JPVCBWSURFTyBQTEFDRUhPTERFUjwvdGV4dD48L3N2Zz4=" alt="Illustrative real-world navigation media placeholder" /><span>REAL ROBOT DEMONSTRATION / PLACEHOLDER</span></div></div>
-    </div></section>
+    <section class="alt">
+      <div class="wide">
+        <h2>Social Navigation Skills</h2>
+        <figure class="figure">
+          <img src="fig/figure5.png?v=20261117" width="6834" height="2967" loading="lazy" alt="Closed-loop comparison before and after Ranger-GRPO across four consecutive social navigation scenarios">
+          <figcaption class="caption"><strong>Figure 5.</strong> Closed-loop comparison before (SFT) and after Ranger-GRPO across Collision Avoidance, Yielding, Merging Flow, and Passing by Groups. The top row shows third-person views; the middle rows compare map trajectories and first-person observations; the bottom row plots robot speed and nearest-person distance.</figcaption>
+        </figure>
+        <div class="video-switcher">
+          <h3>RANGER vs. SFT in Simulation</h3>
+          <div class="video">
+            <video controls playsinline preload="none" src="fig/video1.mp4" aria-label="RANGER vs. SFT in Simulation"></video>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="section section-citation" id="citation" aria-labelledby="citation-heading"><div class="wrap narrow">
-      <div class="section-kicker">06 / REFERENCE</div><div class="section-heading-row"><div><h2 id="citation-heading">BibTeX<span class="heading-dot">.</span></h2><p class="section-lead">Update author names, publication venue, and DOI or arXiv URL.</p></div><button id="copy-bibtex" class="copy-button" type="button">Copy BibTeX <span aria-hidden="true">▢</span></button></div>
-      <pre id="bibtex-content" class="bibtex"><code>@misc{ranger2026,
-  title  = {RANGER: Guided Reinforcement Post-Training
-            for Diverse and Safe Social Navigation},
-  author = {Author Names To Be Updated},
-  year   = {2026},
-  note   = {Project page draft; citation to be updated}
-}</code></pre>
-    </div></section>
+    <section>
+      <div class="container">
+        <h2>Experiment Results</h2>
+        <p class="abstract">Averaged over three DynBench environments, RANGER outperforms the strongest external baselines in success rate and SPL while achieving the lowest average collision rate.</p>
+        <div class="metrics">
+          <div class="metric"><strong>63.33%</strong><span>Success Rate</span></div>
+          <div class="metric"><strong>56.31%</strong><span>SPL</span></div>
+          <div class="metric"><strong>14.67%</strong><span>Collision Rate</span></div>
+          <div class="metric"><strong>1.496 m</strong><span>Minimum Distance</span></div>
+        </div>
+      </div>
+      <div class="wide">
+        <h3>Closed-loop Performance</h3>
+        <figure class="figure">
+          <img src="fig/benchmark.png?v=20261117" width="5188" height="1620" loading="lazy" alt="DynBench closed-loop evaluation environments with sparse, medium and dense pedestrian populations">
+          <figcaption class="caption"><strong>Figure 4.</strong> DynBench closed-loop evaluation environments with diverse layouts and sparse, medium, and dense pedestrian populations.</figcaption>
+        </figure>
+        <h3>Table 1. Closed-loop Navigation Performance</h3>
+        <div class="table-wrap" tabindex="0" aria-label="Scrollable Table 1">
+          <table class="results-table">
+            <thead>
+              <tr><th rowspan="2">Method</th><th colspan="4">Full Warehouse (Sparse)</th><th colspan="4">Hospital (Medium)</th><th colspan="4">Office (Dense)</th><th colspan="4">Average</th></tr>
+              <tr><th>SR ↑</th><th>SPL ↑</th><th>MinD ↑</th><th>CR ↓</th><th>SR ↑</th><th>SPL ↑</th><th>MinD ↑</th><th>CR ↓</th><th>SR ↑</th><th>SPL ↑</th><th>MinD ↑</th><th>CR ↓</th><th>SR ↑</th><th>SPL ↑</th><th>MinD ↑</th><th>CR ↓</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group"><th colspan="17">Pre-trained Policies</th></tr>
+              <tr><th>iPlanner</th><td>65.5</td><td>64.27</td><td><strong><u>2.162</u></strong></td><td><u>7.5</u></td><td>17.0</td><td>16.74</td><td><strong><u>1.408</u></strong></td><td><u>27.5</u></td><td>19.5</td><td>19.30</td><td><strong><u>1.617</u></strong></td><td><strong><u>14.5</u></strong></td><td>34.00</td><td>33.44</td><td><strong><u>1.729</u></strong></td><td><u>16.50</u></td></tr>
+              <tr><th>ViPlanner</th><td>69.5</td><td><u>68.02</u></td><td>2.145</td><td>8.0</td><td>33.0</td><td>32.03</td><td>1.255</td><td>33.5</td><td>31.0</td><td>30.49</td><td>1.469</td><td>21.0</td><td>44.50</td><td>43.51</td><td>1.623</td><td>20.83</td></tr>
+              <tr><th>NavDP</th><td>65.5</td><td>58.65</td><td>2.104</td><td>12.5</td><td>42.5</td><td>39.92</td><td>0.981</td><td>39.0</td><td>41.0</td><td>38.31</td><td>1.040</td><td>34.0</td><td>49.67</td><td>45.63</td><td>1.375</td><td>28.50</td></tr>
+              <tr><th>SFT</th><td><u>73.0</u></td><td>67.46</td><td>2.037</td><td>11.0</td><td><u>53.0</u></td><td><u>48.67</u></td><td>1.001</td><td>30.5</td><td><u>46.5</u></td><td><u>43.35</u></td><td>1.067</td><td>33.5</td><td><u>57.50</u></td><td><u>53.16</u></td><td>1.368</td><td>25.00</td></tr>
+              <tr class="group"><th colspan="17">Post-trained Policies</th></tr>
+              <tr><th>FLUX</th><td>64.0</td><td>58.39</td><td>2.033</td><td>15.5</td><td>38.0</td><td>36.04</td><td>1.072</td><td>38.5</td><td>44.0</td><td>41.49</td><td>1.148</td><td>31.0</td><td>48.67</td><td>45.31</td><td>1.418</td><td>28.33</td></tr>
+              <tr><th>X-NavDP</th><td>74.0</td><td>62.75</td><td>2.014</td><td>9.5</td><td>41.0</td><td>37.10</td><td>0.987</td><td>38.5</td><td>44.0</td><td>39.25</td><td>1.049</td><td>36.0</td><td>53.00</td><td>46.37</td><td>1.350</td><td>28.00</td></tr>
+              <tr><th>NavOL</th><td><strong><u>77.0</u></strong></td><td>66.78</td><td>1.600</td><td>17.0</td><td>40.0</td><td>37.04</td><td>0.982</td><td>42.5</td><td>39.5</td><td>36.76</td><td>1.053</td><td>30.5</td><td>52.17</td><td>46.86</td><td>1.212</td><td>30.00</td></tr>
+              <tr class="ranger"><th>RANGER</th><td>76.0</td><td><strong><u>68.35</u></strong></td><td><u>2.127</u></td><td><strong><u>7.0</u></strong></td><td><strong><u>59.5</u></strong></td><td><strong><u>52.17</u></strong></td><td><u>1.174</u></td><td><strong><u>17.0</u></strong></td><td><strong><u>54.5</u></strong></td><td><strong><u>48.40</u></strong></td><td><u>1.187</u></td><td><u>20.0</u></td><td><strong><u>63.33</u></strong></td><td><strong><u>56.31</u></strong></td><td><u>1.496</u></td><td><strong><u>14.67</u></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption"><strong>Table 1.</strong> Closed-loop navigation performance across the three DynBench environments under matched evaluation settings. <u>Underlined</u> values indicate the best result within each pre-trained or post-trained group, while <strong>bold</strong> values indicate the best overall result. SR and SPL are percentages, MinD is measured in meters, and CR is the collision rate in percent.</p>
+        <h3>Closed-loop Evaluation Videos</h3>
+        <div class="video-switcher" id="closed-loop-videos">
+          <div class="video-tabs" aria-label="Select a closed-loop evaluation video">
+            <button class="active" type="button" data-video="fig/hospital-060.mp4" data-title="Hospital · Episode 060" aria-pressed="true">Hospital 060</button>
+            <button type="button" data-video="fig/hospital-061.mp4" data-title="Hospital · Episode 061" aria-pressed="false">Hospital 061</button>
+            <button type="button" data-video="fig/hospital-067.mp4" data-title="Hospital · Episode 067" aria-pressed="false">Hospital 067</button>
+            <button type="button" data-video="fig/hospital-069.mp4" data-title="Hospital · Episode 069" aria-pressed="false">Hospital 069</button>
+            <button type="button" data-video="fig/office-028.mp4" data-title="Office · Episode 028" aria-pressed="false">Office 028</button>
+            <button type="button" data-video="fig/office-086.mp4" data-title="Office · Episode 086" aria-pressed="false">Office 086</button>
+          </div>
+          <div class="video"><video id="closed-loop-video" controls muted loop playsinline preload="metadata"><source src="fig/hospital-060.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
+          <p class="video-title" id="closed-loop-title">Hospital · Episode 060</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wide">
+        <h2>Real-World Navigation</h2>
+        <p class="abstract">The same RANGER checkpoint transfers directly to real-robot navigation without fine-tuning or inference-time guidance.</p>
+        <figure class="figure">
+          <img src="fig/real-world.png?v=20261119" width="7728" height="3053" loading="lazy" alt="Real-world comparison between RANGER and X-NavDP across four interaction scenarios">
+          <figcaption class="caption"><strong>Figure 6.</strong> Real-world comparison between RANGER (red) and X-NavDP (blue) across four interaction scenarios. The top row shows the executed robot paths and pedestrian positions; the second row shows local maps with candidate and selected trajectories; and the bottom two rows show the corresponding first- and third-person views.</figcaption>
+        </figure>
+        <div class="video-switcher">
+          <h3>Avoiding an Oncoming Pedestrian</h3>
+          <div class="video">
+            <video controls playsinline preload="none" src="fig/video2.mp4" aria-label="Avoiding an Oncoming Pedestrian"></video>
+          </div>
+        </div>
+        <div class="video-switcher">
+          <h3>Yielding at a Doorway</h3>
+          <div class="video">
+            <video controls playsinline preload="none" src="fig/video3.mp4" aria-label="Yielding at a Doorway"></video>
+          </div>
+        </div>
+        <div class="video-switcher">
+          <h3>Extended Real-World Comparison: RANGER vs. X-NavDP</h3>
+          <div class="video">
+            <video controls playsinline preload="none" src="fig/video4.mp4" aria-label="Extended Real-World Comparison: RANGER vs. X-NavDP"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <div class="container">
+        <h2>BibTeX</h2>
+        <div class="citation">
+          <button class="copy" type="button">Copy</button>
+          <pre id="citation-text">@inproceedings{ranger2027,
+  title     = {RANGER: Learning Socially Aware Visual Navigation
+               Skills via Guided Exploration and Refinement},
+  author    = {Anonymous Authors},
+  booktitle = {Proceedings of the IEEE/CVF Conference on
+               Computer Vision and Pattern Recognition},
+  year      = {2027}
+}</pre>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-row"><div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">R</span><span>RANGER<span class="brand-dot">.</span></span></a><p>Research project page · Edit <code>index.html</code> to customize.</p></div><div class="footer-right">Built with a layout inspired by the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" rel="noopener noreferrer" target="_blank">Academic Project Page Template</a>.<br />Template attribution · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></div></div></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-(function () {
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.site-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-  const button = document.getElementById('copy-bibtex');
-  const toast = document.getElementById('toast');
-  function inform(message) {
-    toast.textContent = message;
-    toast.classList.add('visible');
-    window.setTimeout(function () { toast.classList.remove('visible'); }, 2400);
-  }
-  if (button) {
-    button.addEventListener('click', async function () {
-      const text = document.getElementById('bibtex-content').innerText;
-      try {
-        await navigator.clipboard.writeText(text);
-        inform('BibTeX copied to clipboard');
-      } catch (err) {
-        const range = document.createRange();
-        range.selectNodeContents(document.getElementById('bibtex-content'));
-        window.getSelection().removeAllRanges();
-        window.getSelection().addRange(range);
-        inform('Select the citation and copy it manually');
-      }
-    });
-  }
-}());
 
-</script>
+  <footer>RANGER research project page · Author and publication links will be updated after the anonymous review period.</footer>
+  <script>
+    const closedLoopVideo = document.getElementById('closed-loop-video');
+    const closedLoopTitle = document.getElementById('closed-loop-title');
+    document.querySelectorAll('.video-tabs button').forEach(button => button.addEventListener('click', () => {
+      const shouldResume = !closedLoopVideo.paused;
+      document.querySelectorAll('.video-tabs button').forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+      closedLoopVideo.src = button.dataset.video;
+      closedLoopVideo.load();
+      closedLoopTitle.textContent = button.dataset.title;
+      if (shouldResume) closedLoopVideo.play().catch(() => {});
+    }));
+    document.querySelector('.copy').addEventListener('click', async function () {
+      try { await navigator.clipboard.writeText(document.getElementById('citation-text').innerText); this.textContent = 'Copied'; }
+      catch (_) { this.textContent = 'Select and copy'; }
+      setTimeout(() => { this.textContent = 'Copy'; }, 1600);
+    });
+  </script>
 </body>
 </html>
