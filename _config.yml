@@ -8,7 +8,7 @@
 # Site Settings
 title                    : "Yuhan Pang"
 description              : "Working on Visual Servoing, Mobile Robot Navigation"
-repository               : "yh83305/yh83305.github.io"
+repository               : "yhpang02/yh83305.github.io"
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -37,7 +37,7 @@ author:
   flickr           :
   facebook         :
   foursquare       :
-  github           : "yh83305"
+  github           : "yhpang02"
   google_plus      :
   keybase          :
   instagram        :
