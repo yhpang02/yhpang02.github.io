@@ -141,7 +141,7 @@
         <div class="video-switcher">
           <h3>Navigation Data Generation</h3>
           <div class="video">
-            <video controls playsinline preload="none" src="fig/video0.mp4" aria-label="Navigation Data Generation"></video>
+            <video controls muted playsinline preload="none" src="fig/video0.mp4" aria-label="Navigation Data Generation"></video>
           </div>
         </div>
       </div>
@@ -157,7 +157,7 @@
         <div class="video-switcher">
           <h3>RANGER vs. SFT in Simulation</h3>
           <div class="video">
-            <video controls playsinline preload="none" src="fig/video1.mp4" aria-label="RANGER vs. SFT in Simulation"></video>
+            <video controls muted playsinline preload="none" src="fig/video1.mp4" aria-label="RANGER vs. SFT in Simulation"></video>
           </div>
         </div>
       </div>
@@ -229,19 +229,19 @@
         <div class="video-switcher">
           <h3>Avoiding an Oncoming Pedestrian</h3>
           <div class="video">
-            <video controls playsinline preload="none" src="fig/video2.mp4" aria-label="Avoiding an Oncoming Pedestrian"></video>
+            <video controls muted playsinline preload="none" src="fig/video2.mp4" aria-label="Avoiding an Oncoming Pedestrian"></video>
           </div>
         </div>
         <div class="video-switcher">
           <h3>Yielding at a Doorway</h3>
           <div class="video">
-            <video controls playsinline preload="none" src="fig/video3.mp4" aria-label="Yielding at a Doorway"></video>
+            <video controls muted playsinline preload="none" src="fig/video3.mp4" aria-label="Yielding at a Doorway"></video>
           </div>
         </div>
         <div class="video-switcher">
           <h3>Extended Real-World Comparison: RANGER vs. X-NavDP</h3>
           <div class="video">
-            <video controls playsinline preload="none" src="fig/video4.mp4" aria-label="Extended Real-World Comparison: RANGER vs. X-NavDP"></video>
+            <video controls muted playsinline preload="none" src="fig/video4.mp4" aria-label="Extended Real-World Comparison: RANGER vs. X-NavDP"></video>
           </div>
         </div>
       </div>
@@ -267,6 +267,20 @@
 
   <footer>RANGER research project page · Author and publication links will be updated after the anonymous review period.</footer>
   <script>
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(({ target: video, intersectionRatio }) => {
+          if (intersectionRatio >= 0.5) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('main video').forEach(video => videoObserver.observe(video));
+    }
+
     const closedLoopVideo = document.getElementById('closed-loop-video');
     const closedLoopTitle = document.getElementById('closed-loop-title');
     document.querySelectorAll('.video-tabs button').forEach(button => button.addEventListener('click', () => {
