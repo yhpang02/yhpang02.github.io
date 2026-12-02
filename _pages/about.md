@@ -8,43 +8,94 @@ redirect_from:
   - /about.html
 ---
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
 <span class='anchor' id='about-me'></span>
+
+I am a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), working in the Shenzhen Key Laboratory of Robotics Perception and Intelligence in Prof. Max Q.-H. Meng's group. My research focuses on socially aware visual navigation, generative policies and reinforcement learning for robots, and visual servoing.
 
 # 📝 Publications 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Under Review</div><img src='images/trolley.png' alt="sym" width="100%"></div></div>
+## Navigation
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='ranger/fig/background.png' alt="Figure 1 from RANGER" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**RANGER: Learning Socially Aware Visual Navigation Skills via Guided Exploration and Refinement**
+
+[**[Website]**]({{ '/ranger/' | relative_url }})
+[**[Paper]**](https://arxiv.org/abs/2611.41562)
+
+**Yuhan Pang**, Bingyi Xia, Yizhong Chen, Zhewei Chen, Han Bao, Fang Liu, Wenjun Xu, and Jiankun Wang
+
+
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">IEEE T-ASE</div><img src='images/navisaaclab-fig1.png' alt="Figure 1 from NavIsaacLab" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**NavIsaacLab: Generating Realistic Crowd via Parallel Robot Learning for Benchmarking Human-aware Navigation**
+
+[**[Website]**](https://broln7.github.io/NavIsaacLab-web/)
+[**[Paper]**](https://arxiv.org/abs/2606.26265)
+[**[Code]**](https://github.com/yhpang02/NavIsaaclab2.0)
+
+Bingyi Xia, Han Bao, Jingyu Zhu, Hanjing Ye, **Yuhan Pang**, Guangcheng Chen, Liang Lin, Wenjun Xu, and Jiankun Wang
+
+IEEE Transactions on Automation Science and Engineering
+
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='images/wildnav-fig3.png' alt="Figure 3 from Exposing the Long-tail in Embodied Urban Navigation" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**Exposing the Long-tail in Embodied Urban Navigation via Scalable Learning from In-the-Wild Videos**
+
+[**[Paper]**](https://arxiv.org/abs/2608.16476)
+
+Bingyi Xia, Han Bao, Zhewei Chen, Hanjing Ye, Jingwen Yu, **Yuhan Pang**, Wenjun Xu, and Jiankun Wang
+
+</div>
+</div>
+
+## Planning and Control
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='images/trolley.png' alt="Autonomous trolley docking" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 **DA-VPC: Disturbance-Aware Visual Predictive Control Scheme of Docking Maneuvers for Autonomous Trolley Collection** 
 
 [**[Video]**](https://www.youtube.com/watch?v=eMAAU_xOWeM) 
 [**[Paper]**](https://arxiv.org/abs/2509.07413) 
-<strong><span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span></strong>
 
 **Yuhan Pang**, Bingyi Xia, Zhe Zhang, Zhirui Sun, Peijia Xie, Bike Zhu, Wenjun Xu and Jiankun Wang
 
-This project develops a service robot system for autonomous collection and transportation of airport trolleys. The docking task is formulated as an image-based visual servoing (IBVS) problem. A Model Predictive Control (MPC) scheme is developed under nonholonomic and camera field-of-view constraints, together with an Extended State Observer (ESO) for disturbance estimation and compensation. Real-world experiments demonstrate an average docking error of 1.69 cm using a purely vision-based approach.
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Under Review</div><img src='images/mpac-pushing.png' alt="Robot cart-pushing planning and adaptive control" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">IEEE/ASME T-MECH</div><img src='images/mpac-pushing-fig2.png' alt="Figure 2 showing robot control inputs and cart-pushing poses" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 **Integrating Maneuverable Planning and Adaptive Control for Robot Cart-Pushing under Disturbances**
 
 [**[Website]**](https://sites.google.com/view/mpac-pushing/)
-[**[Paper]**](https://arxiv.org/abs/2506.18410)
+[**[Paper]**](https://ieeexplore.ieee.org/document/11733596)
 
 Zhe Zhang, Peijia Xie, **Yuhan Pang**, Zhirui Sun, Bingyi Xia, Bi-Ke Zhu and Jiankun Wang
 
-This work presents a planning and control framework for robust, maneuverable robot cart-pushing. It combines whole-body motion planning with adaptive disturbance rejection, enabling a dual-arm mobile robot to generate flexible pushing poses and maintain accurate control under payload variations, friction, and other disturbances.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='images/gao-fig4.svg' alt="Figure 4 showing the approaching boundary geometry and tangent safety certificate" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**Geometric Acceleration Obstacles: Physical Boundary Structure and Affine Safety Certificates**
+
+[**[Website]**](https://sites.google.com/view/gao-project)
+[**[Paper]**](https://arxiv.org/abs/2611.34586v1)
+
+Xuheng Gao, **Yuhan Pang**, Bi-Ke Zhu, Ronghao Chen, Lingxiao Meng, Jiankun Wang, and Max Q.-H. Meng
+
 </div>
 </div>
 
@@ -55,15 +106,19 @@ This work presents a planning and control framework for robust, maneuverable rob
 
 [**[Website]**](https://sites.google.com/view/ra-mpc-cbf) 
 [**[Paper]**](https://ieeexplore.ieee.org/document/11376316)
-<strong><span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span></strong>
 
-IEEE International Conference on Robotics and Biomimetics (IEEE ROBIO 2025)
+IEEE International Conference on Robotics and Biomimetics (IEEE ROBIO 2025), **Best Student Paper**
 
-Zhirui Sun, Siyuan Wang, **Yuhan Pang**, Xinyi Wang and Jiankun Wang
+Zhirui Sun, Siyuan Wang, **Yuhan Pang**, Bi-Ke Zhu, and Jiankun Wang
 
 </div>
 </div>
 
+<span class='anchor' id='experience'></span>
+
+# Experience
+
+- **Meituan Autonomous Delivery — Decision and Planning ML Intern** · Apr–Jul 2026
 
 # 🎖 Honors and Awards
 
@@ -85,7 +140,7 @@ Reviewer of:
 - IEEE International Conference on Robotics and Automation (ICRA)
 - International Conference on Biomimetic Intelligence and Robotics (ICBIR) -->
 
-# 📖 Educations
+# 📖 Education
 
 - *2024.09 – 2027.06 (Expected)*  
   **Southern University of Science and Technology (SUSTech)**  
@@ -95,4 +150,5 @@ Reviewer of:
 - *2020.09 – 2024.06*  
   **Wuhan University of Technology (WHUT)**  
   B.E. in Measurement and Control Technology and Instrumentation  
-  School of Mechanical and Electronic Engineering
+  School of Mechanical and Electronic Engineering<br>
+  GPA: 3.755 · Rank: 9/144 · Outstanding Graduate (2024)

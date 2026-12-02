@@ -7,7 +7,8 @@
 
 # Site Settings
 title                    : "Yuhan Pang"
-description              : "Working on Visual Servoing, Mobile Robot Navigation"
+description              : "Socially aware visual navigation, robot learning, and visual servoing"
+url                      : "https://yhpang02.github.io"
 repository               : "yhpang02/yhpang02.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -27,7 +28,7 @@ author:
   location         : "Shenzhen, China"
   employer         :
   pubmed           : 
-  googlescholar    : "https://scholar.google.com/citations?user=YOUR_GOOGLE_SCHOLAR_ID"
+  googlescholar    :
   email            : "pangyh2024@mail.sustech.edu.cn"
   researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri              :
@@ -65,6 +66,7 @@ include:
   - _pages
   - files
 exclude:
+  - "_pages/about copy.md"
   - docs
   - google_scholar_crawler
   - "*.sublime-project"
