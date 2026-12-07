@@ -10,7 +10,7 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), working in the Shenzhen Key Laboratory of Robotics Perception and Intelligence in Prof. Max Q.-H. Meng's group. My research focuses on socially aware visual navigation, generative policies and reinforcement learning for robots, and visual servoing.
+I am a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), advised by Prof. Jiankun Wang. I work in Prof. Max Q.-H. Meng's group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence. My research focuses on socially aware visual navigation, generative policies and reinforcement learning for robots, and visual servoing.
 
 # 📝 Publications 
 
