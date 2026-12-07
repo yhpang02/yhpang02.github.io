@@ -122,7 +122,6 @@ Zhirui Sun, Siyuan Wang, **Yuhan Pang**, Bi-Ke Zhu, and Jiankun Wang
 
 # 🎖 Honors and Awards
 
-- *2025* Best Student Paper Award, IEEE ROBIO (3rd Author)
 - *2023.12* **National Third Prize, National Engineering Innovation Training Competition (Team Leader)**
 - *2022.08* **National First Prize, National Mechanical Innovation Design Competition Patent: CN115211254A (Team Leader)**
 - *2023.07* Provincial Second Prize, China University Intelligent Robot Creative Competition
