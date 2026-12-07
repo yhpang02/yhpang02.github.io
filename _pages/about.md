@@ -10,7 +10,9 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), advised by Prof. Jiankun Wang. I work in Prof. Max Q.-H. Meng's group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence. My research focuses on visual navigation, planning, and control.
+I am a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech). I work in Prof. Max Q.-H. Meng's group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence. My advisor is Prof. Jiankun Wang. My research focuses on visual navigation, planning, and control.
+
+I earned my B.E. in Measurement and Control Technology and Instrumentation from Wuhan University of Technology (WHUT), where I studied from September 2020 to June 2024.
 
 # 📝 Publications 
 
