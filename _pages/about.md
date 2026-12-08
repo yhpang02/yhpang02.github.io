@@ -120,7 +120,7 @@ Zhirui Sun, Siyuan Wang, **Yuhan Pang**, Bi-Ke Zhu, and Jiankun Wang
 
 # Experience
 
-- **Meituan Autonomous Delivery — Decision and Planning ML Intern** · Apr–Jul 2026
+- <img src="{{ '/images/meituan-logo.png' | relative_url }}" width="32" height="32" alt="" style="vertical-align: middle; margin-right: 0.4em;"> **Meituan Autonomous Delivery — Decision and Planning ML Intern** · Apr–Jul 2026
 
 # 🎖 Honors and Awards
 
