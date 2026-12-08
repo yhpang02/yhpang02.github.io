@@ -10,9 +10,9 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am currently a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), advised by Prof. Jiankun Wang in Prof. Max Q.-H. Meng’s research group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence. I expect to graduate in June 2027. Prior to joining SUSTech, I received my B.E. degree in Measurement and Control Technology and Instrumentation from Wuhan University of Technology (WHUT) in June 2024.
+I am a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech). I work in Prof. Max Q.-H. Meng’s research group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence under the supervision of Prof. Jiankun Wang. I expect to graduate in June 2027. I received my B.E. in Measurement and Control Technology and Instrumentation from Wuhan University of Technology (WHUT) in June 2024.
 
-My research interests include robot learning, visual navigation, and robot planning and control.
+My research focuses on robot learning, visual navigation, and planning and control for robots.
 
 # 📝 Publications 
 
@@ -125,12 +125,12 @@ Zhirui Sun, Siyuan Wang, **Yuhan Pang**, Bi-Ke Zhu, and Jiankun Wang
 # 🎖 Honors and Awards
 
 - *2023.12* **National Third Prize, National Engineering Innovation Training Competition (Team Leader)**
-- *2022.08* **National First Prize, National Mechanical Innovation Design Competition Patent: CN115211254A (Team Leader)**
+- *2022.08* **National First Prize, National Mechanical Innovation Design Competition (Team Leader)** · Patent: CN115211254A
 - *2023.07* Provincial Second Prize, China University Intelligent Robot Creative Competition
 - *2023.07* Provincial Third Prize, Robocom Robotics Developer Competition
 - *2022.07* Provincial Third Prize, Embedded Chip and System Design Competition
 - *2022.05* Regional Finalist, RoboMaster Robotics Competition
-- *2022* Project leader, National Undergraduate Innovation Program
+- *2022* Project Leader, National Undergraduate Innovation Program
 
 <!-- # 💬 Academic Services
 
