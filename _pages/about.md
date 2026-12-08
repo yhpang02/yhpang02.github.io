@@ -60,7 +60,7 @@ Bingyi Xia, Han Bao, Zhewei Chen, Hanjing Ye, Jingwen Yu, **Yuhan Pang**, Wenjun
 
 ## Planning and Control
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='images/trolley.png' alt="Autonomous trolley docking" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">J-FR</div><img src='images/trolley.png' alt="Autonomous trolley docking" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 **DA-VPC: Disturbance-Aware Visual Predictive Control Scheme of Docking Maneuvers for Autonomous Trolley Collection** 
