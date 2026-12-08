@@ -10,7 +10,9 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am currently a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), advised by Prof. Jiankun Wang in Prof. Max Q.-H. Meng’s research group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence. I expect to graduate in June 2027. Prior to joining SUSTech, I received my B.E. degree in Measurement and Control Technology and Instrumentation from Wuhan University of Technology (WHUT) in June 2024. My research interests include robot learning, visual navigation, and robot planning and control.
+I am currently a master's student in Electronic Science and Technology at Southern University of Science and Technology (SUSTech), advised by Prof. Jiankun Wang in Prof. Max Q.-H. Meng’s research group at the Shenzhen Key Laboratory of Robotics Perception and Intelligence. I expect to graduate in June 2027. Prior to joining SUSTech, I received my B.E. degree in Measurement and Control Technology and Instrumentation from Wuhan University of Technology (WHUT) in June 2024.
+
+My research interests include robot learning, visual navigation, and robot planning and control.
 
 # 📝 Publications 
 
